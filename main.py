@@ -60,7 +60,7 @@ def main():
                             obj_with_instances.append(line)
 
                 # rotate matrix to account for blender having Z as up
-                matrix_world_rotated = Matrix.Rotation(math.radians(90), 4, 'X') @ obj.matrix_world 
+                matrix_world_rotated = Matrix.Rotation(math.radians(-90), 4, 'X') @ obj.matrix_world 
 
                 for row in matrix_world_rotated:
                     row_entry = "m " + " ".join(f"{value:.6f}" for value in row) + "\n"
