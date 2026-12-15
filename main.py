@@ -41,6 +41,7 @@ def main():
 
                     obj_matrix = obj.matrix_world.copy()
                     obj.matrix_world.identity()
+                    obj.rotation_euler.rotate_axis('X', math.radians(-90))
 
                     bpy.ops.wm.obj_export(
                         filepath=temp_path,
@@ -52,6 +53,7 @@ def main():
                     )
 
                     obj.matrix_world = obj_matrix
+                    obj.rotation_euler.rotate_axis('X', math.radians(-90))
 
                     obj.select_set(False)
 
